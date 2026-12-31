@@ -12,6 +12,7 @@ permissions:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
 
@@ -49,7 +50,7 @@ jobs:
             -n blackhole-simulator \
             -v 1.0.0 \
             -a amd64 \
-            dist/BlackHole=/usr/bin/blackhole-simulator
+            dist/Simulation=/usr/bin/blackhole-simulator
 
       - name: Create RPM package
         if: runner.os == 'Linux'
@@ -58,15 +59,15 @@ jobs:
             -n blackhole-simulator \
             -v 1.0.0 \
             -a x86_64 \
-            dist/BlackHole=/usr/bin/blackhole-simulator
+            dist/Simulation=/usr/bin/blackhole-simulator
 
       - name: Upload build files
         uses: actions/upload-artifact@v4
         with:
           name: BlackHole-${{ runner.os }}
           path: |
-            dist/BlackHole
-            dist/BlackHole.exe
+            dist/Simulation
+            dist/Simulation.exe
             *.deb
             *.rpm
           if-no-files-found: ignore
