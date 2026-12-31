@@ -33,7 +33,7 @@ jobs:
 
       - name: Package application
         run: |
-          pyinstaller --clean --onefile --name BlackHole main.py
+          pyinstaller --clean --onefile --name Simulation simulation.py
 
       - name: Install packaging tools (Linux)
         if: runner.os == 'Linux'
